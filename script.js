@@ -1,4 +1,4 @@
-// WhatsApp Number (GANTI DENGAN NOMORMU)
+// WhatsApp Number
 const whatsappNumber = "6282254983996";
 
 // DOM Elements
@@ -29,14 +29,11 @@ faqItems.forEach(item => {
     const question = item.querySelector('.faq-question');
     
     question.addEventListener('click', () => {
-        // Close other items
         faqItems.forEach(otherItem => {
             if (otherItem !== item) {
                 otherItem.classList.remove('active');
             }
         });
-        
-        // Toggle current item
         item.classList.toggle('active');
     });
 });
@@ -47,11 +44,9 @@ orderButtons.forEach(button => {
         const paket = button.getAttribute('data-paket');
         const harga = button.getAttribute('data-harga');
         
-        // Update modal info
         document.getElementById('modalPaket').textContent = paket;
-        document.getElementById('modalHarga').textContent = `Rp ${parseInt(harga).toLocaleString()}`;
+        document.getElementById('modalHarga').textContent = `Rp ${parseInt(harga, 10).toLocaleString('id-ID')}`;
         
-        // Show modal
         orderModal.classList.add('active');
         document.body.style.overflow = 'hidden';
     });
@@ -63,7 +58,6 @@ closeModal.addEventListener('click', () => {
     document.body.style.overflow = 'auto';
 });
 
-// Close modal when clicking outside
 orderModal.addEventListener('click', (e) => {
     if (e.target === orderModal) {
         orderModal.classList.remove('active');
@@ -75,7 +69,6 @@ orderModal.addEventListener('click', (e) => {
 orderForm.addEventListener('submit', (e) => {
     e.preventDefault();
     
-    // Get form values
     const nama = document.getElementById('nama').value;
     const wa = document.getElementById('wa').value;
     const streamer = document.getElementById('streamer').value;
@@ -83,7 +76,6 @@ orderForm.addEventListener('submit', (e) => {
     const paket = document.getElementById('modalPaket').textContent;
     const harga = document.getElementById('modalHarga').textContent;
     
-    // Format WhatsApp message
     let message = `Halo StarShop.id, saya mau order Facebook Stars!\n\n`;
     message += `📋 *DATA ORDER*\n`;
     message += `• Nama: ${nama}\n`;
@@ -98,21 +90,15 @@ orderForm.addEventListener('submit', (e) => {
     
     message += `\nSilakan konfirmasi ketersediaan dan instruksi pembayaran.`;
     
-    // Encode for URL
     const encodedMessage = encodeURIComponent(message);
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
     
-    // Open WhatsApp
     window.open(whatsappUrl, '_blank');
     
-    // Close modal
     orderModal.classList.remove('active');
     document.body.style.overflow = 'auto';
-    
-    // Reset form
     orderForm.reset();
     
-    // Show success message
     showNotification('✅ Order berhasil! Anda akan diarahkan ke WhatsApp.');
 });
 
@@ -126,14 +112,14 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         
         const targetElement = document.querySelector(targetId);
         if (targetElement) {
-            // Close mobile menu if open
             const navMenu = document.querySelector('.nav-menu');
+            const navContact = document.querySelector('.nav-contact');
             if (navMenu.classList.contains('active')) {
                 navMenu.classList.remove('active');
+                navContact.classList.remove('active');
                 menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
             }
             
-            // Scroll to element
             window.scrollTo({
                 top: targetElement.offsetTop - 80,
                 behavior: 'smooth'
@@ -144,11 +130,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Notification function
 function showNotification(message) {
-    // Remove existing notification
     const existingNotif = document.querySelector('.notification');
     if (existingNotif) existingNotif.remove();
     
-    // Create notification
     const notification = document.createElement('div');
     notification.className = 'notification';
     notification.innerHTML = `
@@ -158,7 +142,6 @@ function showNotification(message) {
         </div>
     `;
     
-    // Add styles
     notification.style.cssText = `
         position: fixed;
         top: 100px;
@@ -187,27 +170,23 @@ function showNotification(message) {
     
     document.body.appendChild(notification);
     
-    // Show notification
     setTimeout(() => {
         notification.style.transform = 'translateX(0)';
     }, 100);
     
-    // Auto remove after 3 seconds
     setTimeout(() => {
         notification.style.transform = 'translateX(400px)';
         setTimeout(() => notification.remove(), 400);
     }, 3000);
 }
 
-// Animate stars on load
+// Animate stars on load & update year
 document.addEventListener('DOMContentLoaded', () => {
-    // Animate stars in hero
     const stars = document.querySelectorAll('.star');
     stars.forEach((star, index) => {
         star.style.animationDelay = `${index * 1}s`;
     });
     
-    // Add current year to footer
     const yearSpan = document.querySelector('.current-year');
     if (yearSpan) {
         yearSpan.textContent = new Date().getFullYear();

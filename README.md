@@ -9,7 +9,7 @@ Platform e-commerce sederhana berbasis web untuk layanan pembelian Facebook Star
 ---
 
 ## 🚀 Live Demo
-Lihat dan coba websitenya langsung di sini: **(https://facebook-stars.vercel.app/)**
+Lihat dan coba websitenya langsung di sini: [https://facebook-stars.vercel.app/](https://facebook-stars.vercel.app/)
 
 ---
 
@@ -31,7 +31,10 @@ Lihat dan coba websitenya langsung di sini: **(https://facebook-stars.vercel.app
 
 1. **Clone repository ini:**
    ```bash
-   git clone [https://github.com/maulanaazharid/FACEBOOK-STARS.git](https://github.com/maulanaazharid/FACEBOOK-STARS.git)
-2.  **Masuk ke direktori proyek:**
+   git clone https://github.com/maulanaazharid/FACEBOOK-STARS.git
+   ```
+2. **Masuk ke direktori proyek:**
+   ```bash
    cd FACEBOOK-STARS
-3.  **Buka berkas index.html secara langsung di browser Anda.**
+   ```
+3. **Buka berkas `index.html` secara langsung di browser Anda.**
